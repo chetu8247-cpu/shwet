@@ -1,0 +1,71 @@
+<div class="glass-card">
+    <div class="cake-emoji">✨</div>
+    
+    <h1 id="bday-title">Happy Birthday, Shwetha!</h1>
+    
+    <div class="message-scroller">
+        <span id="dynamic-text" class="neon-text">You are Incredible</span>
+    </div>
+
+    <div class="btn-group">
+        <button id="yes-btn" onclick="revealMemories()">Unlock the Magic 🔓</button>
+        <button id="no-btn" onmouseover="dodge()">Not today</button>
+    </div>
+</div>
+
+<style>
+    /* Add this to your existing <style> section */
+    
+    .message-scroller {
+        height: 40px;
+        margin: 15px 0;
+        overflow: hidden;
+    }
+
+    .neon-text {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: #fff;
+        text-shadow: 0 0 10px var(--accent), 0 0 20px var(--secondary);
+        display: block;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Make the card glow more intensely */
+    .glass-card {
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 30px rgba(255, 51, 102, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    }
+</style>
+
+<script>
+    // Add this logic to your <script> section to rotate the lines
+    const phrases = [
+        "To the one who lights up every room...",
+        "A soul as beautiful as a sunset...",
+        "The definition of grace and elegance...",
+        "Today is all about YOU!",
+        "Ready for your surprise?",
+        "Absolute Queen energy 👑"
+    ];
+
+    let count = 0;
+    const textElement = document.getElementById('dynamic-text');
+
+    function updateText() {
+        textElement.style.opacity = 0; // Fade out
+        setTimeout(() => {
+            textElement.innerText = phrases[count];
+            textElement.style.opacity = 1; // Fade in
+            count = (count + 1) % phrases.length;
+        }, 500);
+    }
+
+    // Change text every 2.5 seconds
+    setInterval(updateText, 2500);
+</script>
